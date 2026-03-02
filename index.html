@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Promise of Forever</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Start Experience Overlay -->
+        <div id="start-overlay" class="start-overlay">
+            <div class="start-content">
+                <p class="fade-in">Click to enter our forever</p>
+                <div class="heart-container">
+                    <div class="start-heart"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audio Controls -->
+        <div class="audio-controls">
+            <button id="mute-toggle" aria-label="Toggle Mute">
+                <span id="mute-icon">🔊</span>
+            </button>
+        </div>
+
+        <!-- Scene Container -->
+        <main id="scene-container">
+            <!-- Opening Scene -->
+            <section id="opening" class="scene active">
+                <div class="particles" id="particles-js"></div>
+                <div class="heartbeat-pulse"></div>
+                <div class="intro-text">
+                    <p id="line1" class="typing"></p>
+                    <p id="line2" class="typing"></p>
+                </div>
+                <div class="scroll-hint">
+                    <span>Scroll to begin</span>
+                    <div class="arrow"></div>
+                </div>
+            </section>
+
+            <!-- Story Scene -->
+            <section id="story" class="scene">
+                <h2 class="section-title">Our Story</h2>
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    <div class="milestone" data-story="hello">
+                        <div class="milestone-dot"></div>
+                        <div class="milestone-content">
+                            <h3>The First Hello</h3>
+                            <span class="milestone-date">Where it all began</span>
+                        </div>
+                    </div>
+                    <div class="milestone" data-story="safe">
+                        <div class="milestone-dot"></div>
+                        <div class="milestone-content">
+                            <h3>The First Time I Felt Safe</h3>
+                            <span class="milestone-date">A moment of trust</span>
+                        </div>
+                    </div>
+                    <div class="milestone" data-story="loved">
+                        <div class="milestone-dot"></div>
+                        <div class="milestone-content">
+                            <h3>The Night I Realized I Loved You</h3>
+                            <span class="milestone-date">A heart's sudden clarity</span>
+                        </div>
+                    </div>
+                    <div class="milestone" data-story="future">
+                        <div class="milestone-dot"></div>
+                        <div class="milestone-content">
+                            <h3>The Day I Knew I Can't Lose You</h3>
+                            <span class="milestone-date">Our forever realized</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Diary Overlay -->
+                <div id="diary-overlay" class="modal">
+                    <div class="diary-page">
+                        <button class="close-diary">&times;</button>
+                        <div class="diary-content" id="diary-text"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Letter Scene -->
+            <section id="letter" class="scene">
+                <div class="envelope-wrapper">
+                    <div class="envelope" id="envelope">
+                        <div class="front"></div>
+                        <div class="back"></div>
+                        <div class="letter-content">
+                            <p>You are not just someone I love…</p>
+                            <p>You are my home.</p>
+                            <p>In your arms, I found peace.</p>
+                            <p>In your smile, I found my future.</p>
+                            <p>And in your eyes… I found forever.</p>
+                        </div>
+                    </div>
+                    <p class="tap-hint">Tap to open</p>
+                </div>
+            </section>
+
+            <!-- Proposal Scene -->
+            <section id="proposal" class="scene">
+                <div class="stars-bg"></div>
+                <div class="proposal-content">
+                    <div id="proposal-intro">
+                        <p class="fade-in">I don’t want temporary happiness.</p>
+                        <p class="fade-in">I want a lifetime with you.</p>
+                    </div>
+
+                    <div class="ring-box-container" id="ring-box-trigger">
+                        <img src="assets/ring_box_closed.png" alt="Ring Box" id="ring-box-img">
+                        <div id="glowing-text" class="hidden">Will You Marry Me?</div>
+                    </div>
+
+                    <div id="proposal-buttons" class="hidden">
+                        <button id="btn-yes" class="proposal-btn">💍 YES</button>
+                        <button id="btn-no" class="proposal-btn">💔 I’m Not Sure</button>
+                    </div>
+                </div>
+
+                <!-- Final Message Overlay -->
+                <div id="final-overlay" class="modal">
+                    <div class="final-content">
+                        <h1 id="final-title"></h1>
+                        <p id="final-subtext"></p>
+                    </div>
+                    <div id="canvas-container"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Hidden Audio Elements -->
+    <audio id="bg-music" loop>
+        <source
+            src="Uyire Song _ Minnal Murali _ Tovino Thomas _ Shaan Rahman _ Basil Joseph _ Sophia Paul _Manu Manjith.mp3"
+            type="audio/mpeg">
+    </audio>
+    <audio id="heartbeat-sound" loop>
+        <source src="https://upload.wikimedia.org/wikipedia/commons/7/75/Heartbeat.ogg" type="audio/ogg">
+    </audio>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

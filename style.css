@@ -1,0 +1,553 @@
+:root {
+    --bg-color: #050505;
+    --gold: #d4af37;
+    --gold-glow: rgba(212, 175, 55, 0.4);
+    --text-color: #ffffff;
+    --font-main: 'Outfit', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    overflow: hidden;
+    /* Prevent default scroll, handle with JS */
+    height: 100vh;
+    width: 100vw;
+}
+
+#app {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Start Overlay */
+.start-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 5000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.start-overlay.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.start-content {
+    text-align: center;
+    color: var(--gold);
+}
+
+.start-heart {
+    width: 50px;
+    height: 50px;
+    background: var(--gold);
+    display: inline-block;
+    margin-top: 20px;
+    clip-path: path('M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+}
+
+/* Audio Controls */
+.audio-controls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#mute-toggle {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+#mute-toggle:hover {
+    background: var(--gold);
+    color: var(--bg-color);
+}
+
+/* Scene System */
+#scene-container {
+    height: 100%;
+    width: 100%;
+}
+
+.scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease-in-out, visibility 1.5s;
+    overflow: hidden;
+}
+
+.scene.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- Opening Scene --- */
+#opening {
+    background: radial-gradient(circle at center, #111 0%, #050505 100%);
+}
+
+#particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.heartbeat-pulse {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
+    border-radius: 50%;
+    position: absolute;
+    z-index: 2;
+    animation: heartbeat 1.5s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+
+    15% {
+        transform: scale(1.1);
+        opacity: 0.6;
+    }
+
+    30% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+
+    45% {
+        transform: scale(1.15);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 0.3;
+    }
+}
+
+.intro-text {
+    z-index: 3;
+    text-align: center;
+    max-width: 80%;
+}
+
+.intro-text p {
+    font-size: 1.8rem;
+    font-family: var(--font-serif);
+    margin-bottom: 20px;
+    color: var(--gold);
+    min-height: 2em;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.9rem;
+    z-index: 3;
+    animation: fadeInOut 2s infinite ease-in-out;
+}
+
+@keyframes fadeInOut {
+
+    0%,
+    100% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* --- Story Scene --- */
+.section-title {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 50px;
+    text-shadow: 0 0 10px var(--gold-glow);
+}
+
+.timeline-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding: 20px;
+}
+
+.timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    transform: translateX(-50%);
+}
+
+.milestone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.milestone:hover {
+    transform: scale(1.05);
+}
+
+.milestone-dot {
+    width: 20px;
+    height: 20px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--gold);
+    z-index: 2;
+}
+
+.milestone-content {
+    position: absolute;
+    width: 40%;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    text-align: center;
+}
+
+.milestone:nth-child(even) .milestone-content {
+    left: calc(50% + 30px);
+}
+
+.milestone:nth-child(odd) .milestone-content {
+    right: calc(50% + 30px);
+}
+
+/* Mobile Timeline Adjustment */
+@media (max-width: 768px) {
+    .timeline-line {
+        left: 20px;
+    }
+
+    .milestone-dot {
+        position: absolute;
+        left: 10px;
+    }
+
+    .milestone-content {
+        position: relative;
+        left: 50px !important;
+        right: auto !important;
+        width: calc(100% - 70px);
+        text-align: left;
+    }
+}
+
+/* Diary Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.5s ease;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.diary-page {
+    background: #fdf5e6;
+    /* Old paper color */
+    color: #444;
+    width: 80%;
+    max-width: 500px;
+    padding: 40px;
+    border-radius: 5px;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    transform: rotate(-1deg);
+}
+
+.close-diary {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #888;
+}
+
+/* --- Envelope Scene --- */
+.envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #222;
+    border: 1px solid var(--gold);
+    transform-style: preserve-3d;
+    transition: transform 1s ease;
+}
+
+.envelope.open {
+    transform: rotateX(-20deg);
+}
+
+.envelope .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #1a1a1a;
+    z-index: 0;
+}
+
+.envelope .front {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #2a2a2a;
+    z-index: 10;
+    clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope .front::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #222;
+    clip-path: polygon(0 0, 50% 50%, 100% 0);
+    transition: transform 0.8s ease;
+    transform-origin: top;
+    z-index: 20;
+}
+
+.envelope.open .front::after {
+    transform: rotateX(180deg);
+}
+
+.letter-content {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    background: #fff;
+    color: #333;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-family: var(--font-serif);
+    transition: transform 1s ease;
+    z-index: 5;
+}
+
+.envelope.open .letter-content {
+    transform: translateY(-80px) scale(1.1);
+    z-index: 25;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Proposal Scene --- */
+#proposal {
+    background: black;
+}
+
+.stars-bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(1px 1px at 20px 30px, #eee, rgba(0, 0, 0, 0)),
+        radial-gradient(1px 1px at 40px 70px, #fff, rgba(0, 0, 0, 0)),
+        radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0, 0, 0, 0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    opacity: 0;
+    animation: starsFadeIn 5s forwards;
+}
+
+@keyframes starsFadeIn {
+    to {
+        opacity: 0.5;
+    }
+}
+
+.proposal-content {
+    z-index: 10;
+    text-align: center;
+}
+
+.ring-box-container {
+    margin: 40px 0;
+    cursor: pointer;
+    transition: transform 0.5s ease;
+}
+
+.ring-box-container:hover {
+    transform: scale(1.05);
+}
+
+#ring-box-img {
+    width: 250px;
+    filter: drop-shadow(0 0 20px var(--gold-glow));
+}
+
+#glowing-text {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-top: 20px;
+    text-shadow: 0 0 20px var(--gold);
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#glowing-text.visible {
+    opacity: 1;
+}
+
+#proposal-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+    transition: opacity 1s ease;
+}
+
+.proposal-btn {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background: transparent;
+    border: 2px solid var(--gold);
+    color: var(--gold);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.proposal-btn:hover {
+    background: var(--gold);
+    color: black;
+    box-shadow: 0 0 15px var(--gold);
+}
+
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+/* Final Overlay */
+.final-content {
+    text-align: center;
+    padding: 20px;
+}
+
+#final-title {
+    font-family: var(--font-serif);
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: var(--gold);
+}
+
+@media (max-width: 600px) {
+    #final-title {
+        font-size: 2.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+}
